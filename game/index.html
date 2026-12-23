@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Apex GP — Pseudo-3D Kart Racer</title>
+<meta name="description" content="Aurora Apex GP: a pseudo-3D kart racer across an aurora fjord, a volcanic caldera and a coral atoll. Twelve karts, drift boosts, item roulette, Grand Prix and Time Trial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%8E%3C/text%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #050b26;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #wrap {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(120% 120% at 50% 0%, #12305e 0%, #050b26 62%);
+  }
+  #game {
+    display: block;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    touch-action: none;
+    cursor: pointer;
+  }
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"
+    aria-label="Aurora Apex GP kart racer. Arrow keys or WASD to drive, Shift or Space to drift, E to use an item, P to pause, M to mute."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite">
+  Aurora Apex GP. Twelve karts, three circuits, three laps.
+  Steer with arrow keys or A and D, accelerate with up or W,
+  drift with Shift or Space, use items with E.
+</p>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
